@@ -1,24 +1,41 @@
 // --- DUMMY-DATEN (später aus Datenbank/API) ---
+// Alles bewusst "Buchsi" formuliert, damit es nicht generisch wirkt.
 
 const data = {
+    spotlight: [
+        {
+            title: "Heute im Fokus: Holzpellets 15kg",
+            note: "Wir erklären dir direkt aus Buchsi, wie du mit diesen Pellets effizient und sauber heizt.",
+            tags: ["Produkt erklärt", "Heizen"],
+            since: "Heute"
+        }
+    ],
     newItems: [
         {
             title: "Holzkohlegrill 'Buchsi Edition'",
-            note: "Limitierte Aktion für Herzogenbuchsee.",
+            note: "Spezialmodell nur bei uns in Herzogenbuchsee erhältlich.",
             tags: ["Grill", "Garten"],
             since: "seit 10.12."
         },
         {
             title: "Premium-Hundefutter 20kg",
-            note: "Neu im Sortiment, ideal für aktive Hunde.",
+            note: "Neu im Sortiment – oft gefragt von unseren Stammkunden.",
             tags: ["Tier", "Futter"],
             since: "seit 09.12."
+        }
+    ],
+    alerts: [
+        {
+            title: "Warenrückruf: Snack-Mix Hund, 1kg",
+            note: "Bitte nicht mehr verfüttern. Rückgabe in der LANDI Buchsi gegen Gutschrift möglich.",
+            tags: ["Rückruf", "Tier"],
+            since: "Info vom 11.12."
         }
     ],
     unavailable: [
         {
             title: "11kg-Gasflaschen",
-            note: "Kurzfristig im Rückstand, Lieferung erwartet in KW 51.",
+            note: "Kurzfristig im Rückstand. Nächste Lieferung voraussichtlich in KW 51. Im Chat kannst du nach dem aktuellen Stand fragen.",
             tags: ["Gas", "Rückstand"],
             since: "Update: 11.12."
         }
@@ -26,48 +43,31 @@ const data = {
     topOffers: [
         {
             title: "Bier-Multipack 24x50cl",
-            note: "Top-Angebot – nur in Buchsi, solange Vorrat.",
+            note: "Top-Angebot nur in Herzogenbuchsee, solange Vorrat reicht.",
             tags: ["Getränke", "Top-Angebot"],
             valid: "gültig bis 20.12."
         }
     ],
-    priceChanges: [
-        {
-            title: "Holzpellets 15kg",
-            note: "Preis gesenkt aufgrund besserer Einkaufskonditionen.",
-            oldPrice: "7.90",
-            newPrice: "6.50",
-            tags: ["Heizen", "Pellets"]
-        }
-    ],
-    seasonItems: [
+    seasonEvents: [
         {
             title: "Saisonstart Grill",
-            note: "Ausstellung mit verschiedenen Gas- und Holzkohlegrills.",
+            note: "Grill-Ausstellung bei uns vor Ort, verschiedene Modelle zum Anfassen und Erklären.",
             tags: ["Saison", "Grill"],
             period: "ab März"
         },
         {
-            title: "Pools & Zubehör",
-            note: "Vorauswahl für den Sommer – frühzeitige Reservation möglich.",
-            tags: ["Sommer", "Pool"],
-            period: "ab April"
+            title: "Wein-Degustation in Buchsi",
+            note: "Regionale Weine, gemütliche Atmosphäre – wir freuen uns auf deinen Besuch.",
+            tags: ["Event", "Degustation"],
+            date: "Sa, 14.12., 10:00–15:00"
         }
     ],
     videos: [
         {
-            title: "Vorstellung: Akku-Rasenmäher",
-            note: "Kurzes Video mit Tipps direkt aus der Landi Buchsi.",
+            title: "Video: Akku-Rasenmäher erklärt von unserem Team",
+            note: "Kurzes Video direkt aus der LANDI Buchsi mit Tipps zur richtigen Nutzung.",
             tags: ["Video", "Garten"],
             link: "#"
-        }
-    ],
-    events: [
-        {
-            title: "Wein-Degustation",
-            note: "Regionale Weine, kleine Häppchen, unverbindlich.",
-            date: "Sa, 14.12., 10:00–15:00",
-            tags: ["Event", "Degustation"]
         }
     ]
 };
@@ -90,11 +90,11 @@ function createItemCard(item, type) {
     rightMeta.style.fontSize = "0.75rem";
     rightMeta.style.color = "#6b6f6b";
 
-    if (type === "new" && item.since) rightMeta.textContent = item.since;
-    if (type === "unavailable" && item.since) rightMeta.textContent = item.since;
-    if (type === "top" && item.valid) rightMeta.textContent = item.valid;
-    if (type === "season" && item.period) rightMeta.textContent = item.period;
-    if (type === "event" && item.date) rightMeta.textContent = item.date;
+    if (item.since) rightMeta.textContent = item.since;
+    if (!item.since && type === "top" && item.valid) rightMeta.textContent = item.valid;
+    if (!item.since && (type === "seasonEvents") && (item.period || item.date)) {
+        rightMeta.textContent = item.period || item.date;
+    }
 
     if (rightMeta.textContent) titleRow.appendChild(rightMeta);
 
@@ -119,13 +119,6 @@ function createItemCard(item, type) {
         });
     }
 
-    if (type === "price" && item.oldPrice && item.newPrice) {
-        const priceChip = document.createElement("span");
-        priceChip.className = "item-chip";
-        priceChip.textContent = `von CHF ${item.oldPrice} auf CHF ${item.newPrice}`;
-        meta.appendChild(priceChip);
-    }
-
     if (type === "video" && item.link) {
         const link = document.createElement("a");
         link.href = item.link;
@@ -144,17 +137,18 @@ function createItemCard(item, type) {
 
 function renderLists() {
     const map = [
+        { id: "spotlight-list", items: data.spotlight, type: "spotlight" },
         { id: "new-items-list", items: data.newItems, type: "new" },
+        { id: "alerts-list", items: data.alerts, type: "alerts" },
         { id: "unavailable-items-list", items: data.unavailable, type: "unavailable" },
         { id: "top-offers-list", items: data.topOffers, type: "top" },
-        { id: "price-changes-list", items: data.priceChanges, type: "price" },
-        { id: "season-items-list", items: data.seasonItems, type: "season" },
-        { id: "videos-list", items: data.videos, type: "video" },
-        { id: "events-list", items: data.events, type: "event" }
+        { id: "season-events-list", items: data.seasonEvents, type: "seasonEvents" },
+        { id: "videos-list", items: data.videos, type: "video" }
     ];
 
     map.forEach(({ id, items, type }) => {
         const listEl = document.getElementById(id);
+        if (!listEl) return;
         listEl.innerHTML = "";
         if (!items || items.length === 0) {
             const empty = document.createElement("li");
@@ -200,10 +194,10 @@ function setChatMode(mode) {
     const contactFields = document.getElementById("contact-fields");
 
     if (mode === "bot") {
-        hint.innerHTML = "Modus: <strong>Chatbot</strong> – du erhältst hier direkt eine automatische Antwort.";
+        hint.innerHTML = "Modus: <strong>Chatbot</strong> – du erhältst hier direkt eine automatische Antwort mit Basisinfos.";
         contactFields.style.display = "none";
     } else {
-        hint.innerHTML = "Modus: <strong>Nachricht ans LANDI Team</strong> – wir melden uns in der Regel innerhalb eines Arbeitstages.";
+        hint.innerHTML = "Modus: <strong>Nachricht ans LANDI Buchsi Team</strong> – wir melden uns in der Regel innerhalb eines Arbeitstages.";
         contactFields.style.display = "flex";
     }
 }
@@ -211,7 +205,10 @@ function setChatMode(mode) {
 function initChat() {
     const chatWindow = document.getElementById("chat-window");
     chatWindow.innerHTML = "";
-    appendChatMessage("Hoi! Wie können wir dir in der LANDI Herzogenbuchsee helfen?", "bot");
+    appendChatMessage(
+        "Hoi! Du bist in der LANDI Herzogenbuchsee. Frag uns etwas zu Produkten, Verfügbarkeit, Events oder Angeboten.",
+        "bot"
+    );
 
     const modeButtons = document.querySelectorAll(".chat-mode-button");
     modeButtons.forEach(btn => {
@@ -234,10 +231,10 @@ function initChat() {
         messageInput.value = "";
 
         if (currentChatMode === "bot") {
-            // Platzhalterlogik – später echte KI / FAQ-Anbindung
+            // Platzhalterlogik – hier später echte KI / FAQ-Anbindung
             setTimeout(() => {
                 appendChatMessage(
-                    "Danke für deine Frage. In dieser Demo-Antwort kann der Bot später z.B. Öffnungszeiten, Verfügbarkeiten oder Aktionen beantworten.",
+                    "Danke für deine Frage. In der fertigen Version kann der Bot dir z.B. Öffnungszeiten, Aktionen oder bekannte Infos zur Verfügbarkeit anzeigen. Wenn du etwas Spezielles brauchst, nutze gern den Modus «Nachricht ans Team Buchsi».",
                     "bot"
                 );
             }, 400);
@@ -253,10 +250,10 @@ function initChat() {
             console.log("Nachricht ans Team (später an Backend senden):", payload);
 
             appendChatMessage(
-                "Danke für deine Nachricht. Wir melden uns in der Regel innerhalb eines Arbeitstages.",
+                "Danke für deine Nachricht an die LANDI Buchsi. Wir melden uns in der Regel innerhalb eines Arbeitstages – per Telefon oder direkt hier in der App.",
                 "bot"
             );
-            appendChatMeta("Hinweis: In der echten Version wird diese Nachricht an das LANDI-Team gesendet.");
+            appendChatMeta("Hinweis: In der echten Version wird diese Nachricht an das LANDI-Team weitergeleitet (z.B. per Mail/Backend).");
         }
     });
 }
