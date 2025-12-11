@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LANDI Herzogenbuchsee – Aktuell</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-block">
+                <div class="brand-logo-circle">L</div>
+                <div class="brand-text">
+                    <span class="brand-name">LANDI Herzogenbuchsee</span>
+                    <span class="brand-tagline">Aktuell · Angebote · Infos</span>
+                </div>
+            </div>
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>Antwort auf Anfragen i.d.R. innerhalb eines Arbeitstages</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="hero">
+            <h1>Deine LANDI in Buchsi – immer aktuell.</h1>
+            <p>
+                Hier siehst du auf einen Blick: neue Produkte, nicht verfügbare Artikel, Top-Angebote, 
+                Preisänderungen, Saisonstart, Events – und du kannst direkt Fragen stellen.
+            </p>
+        </section>
+
+        <section class="sections-grid" aria-label="Aktuelle Informationen">
+            <!-- Neu eingetroffene Produkte -->
+            <article class="panel" id="section-new">
+                <header class="panel-header">
+                    <h2>Neu eingetroffen</h2>
+                    <span class="panel-badge badge-green">Neu</span>
+                </header>
+                <ul class="item-list" id="new-items-list">
+                    <!-- Wird von JS befüllt -->
+                </ul>
+            </article>
+
+            <!-- Nicht verfügbare / Rückstand -->
+            <article class="panel" id="section-unavailable">
+                <header class="panel-header">
+                    <h2>Aktuell nicht verfügbar</h2>
+                    <span class="panel-badge badge-red">Rückstand</span>
+                </header>
+                <ul class="item-list" id="unavailable-items-list">
+                    <!-- Wird von JS befüllt -->
+                </ul>
+            </article>
+
+            <!-- Top-Angebote -->
+            <article class="panel" id="section-top-offers">
+                <header class="panel-header">
+                    <h2>Top-Angebote</h2>
+                    <span class="panel-badge badge-yellow">Top</span>
+                </header>
+                <ul class="item-list" id="top-offers-list">
+                    <!-- Wird von JS befüllt -->
+                </ul>
+            </article>
+
+            <!-- Starke Preisänderungen -->
+            <article class="panel" id="section-price-changes">
+                <header class="panel-header">
+                    <h2>Starke Preisänderungen</h2>
+                    <span class="panel-badge badge-orange">Preisupdate</span>
+                </header>
+                <ul class="item-list" id="price-changes-list">
+                    <!-- Wird von JS befüllt -->
+                </ul>
+            </article>
+
+            <!-- Saisonstart / Themen -->
+            <article class="panel" id="section-season">
+                <header class="panel-header">
+                    <h2>Saisonstart & Themen</h2>
+                    <span class="panel-badge badge-blue">Saison</span>
+                </header>
+                <ul class="item-list" id="season-items-list">
+                    <!-- Wird von JS befüllt -->
+                </ul>
+            </article>
+
+            <!-- Produktvideos -->
+            <article class="panel" id="section-videos">
+                <header class="panel-header">
+                    <h2>Produkt-Videos</h2>
+                    <span class="panel-badge badge-purple">Video</span>
+                </header>
+                <ul class="item-list" id="videos-list">
+                    <!-- Wird von JS befüllt -->
+                </ul>
+            </article>
+
+            <!-- Events / Degustationen -->
+            <article class="panel" id="section-events">
+                <header class="panel-header">
+                    <h2>Events & Degustationen</h2>
+                    <span class="panel-badge badge-teal">Event</span>
+                </header>
+                <ul class="item-list" id="events-list">
+                    <!-- Wird von JS befüllt -->
+                </ul>
+            </article>
+        </section>
+
+        <!-- Chatbereich -->
+        <section class="panel chat-panel" id="section-chat" aria-label="Fragen an LANDI Herzogenbuchsee">
+            <header class="panel-header">
+                <h2>Fragen? Schreib uns.</h2>
+                <span class="panel-badge badge-chat">Chat</span>
+            </header>
+
+            <div class="chat-mode-toggle" role="tablist">
+                <button class="chat-mode-button active" data-mode="bot" role="tab">
+                    🤖 Chatbot
+                </button>
+                <button class="chat-mode-button" data-mode="team" role="tab">
+                    👩‍🌾 Nachricht ans Team
+                </button>
+            </div>
+
+            <div class="chat-wrapper">
+                <div class="chat-window" id="chat-window" aria-live="polite">
+                    <!-- Nachrichtenverlauf -->
+                </div>
+
+                <form class="chat-form" id="chat-form">
+                    <div class="chat-form-row">
+                        <textarea
+                            id="chat-message"
+                            class="chat-input"
+                            rows="2"
+                            placeholder="Stell deine Frage – z.B. ‘Habt ihr noch 11kg-Gasflaschen?’"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="chat-form-row chat-form-meta">
+                        <div class="contact-fields" id="contact-fields">
+                            <input 
+                                type="text" 
+                                id="customer-name" 
+                                placeholder="Name (optional)" 
+                                autocomplete="name"
+                            >
+                            <input 
+                                type="tel" 
+                                id="customer-phone" 
+                                placeholder="Mobile/Telefon für Rückruf (empfohlen)" 
+                                autocomplete="tel"
+                            >
+                        </div>
+                        <button type="submit" class="chat-submit-btn">
+                            Senden
+                        </button>
+                    </div>
+
+                    <p class="chat-hint" id="chat-hint">
+                        Modus: <strong>Chatbot</strong> – du erhältst hier direkt eine automatische Antwort.
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>LANDI Herzogenbuchsee</strong><br>
+                Lokal, nah, persönlich.
+            </div>
+            <div class="footer-meta">
+                <span>Öffnungszeiten & Kontakt findest du auf der offiziellen LANDI-Seite.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
