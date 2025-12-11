@@ -7,188 +7,142 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-        <header class="topbar">
-            <div class="topbar-inner">
-                <div class="brand-block">
-                    <div class="brand-logo-circle">LB</div>
-                    <div class="brand-text">
-                        <span class="brand-name">LANDI Herzogenbuchsee</span>
-                        <span class="brand-tagline">Deine LANDI in Buchsi – direkt & persönlich</span>
-                    </div>
-                </div>
-                <div class="status-pill">
-                    <span class="status-dot"></span>
-                    <span>Nachrichten werden i.d.R. innerhalb eines Arbeitstages beantwortet</span>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-block">
+                <div class="brand-logo-circle">LB</div>
+                <div class="brand-text">
+                    <span class="brand-name">LANDI Herzogenbuchsee</span>
+                    <span class="brand-tagline">Deine LANDI in Buchsi – direkt & persönlich</span>
                 </div>
             </div>
-        </header>
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>Antwort i.d.R. innerhalb eines Arbeitstages</span>
+            </div>
+        </div>
+    </header>
 
-        <main class="page">
-            <section class="hero">
-                <h1>Willkommen in deiner digitalen LANDI Buchsi 👋</h1>
-                <p>
-                    Hier bekommst du Infos direkt aus Herzogenbuchsee: neue Produkte, wichtige Hinweise, 
-                    Rückrufe, Spezialangebote – und du kannst uns jederzeit eine Frage stellen.
-                </p>
-            </section>
+    <main class="page">
 
-            <!-- Chat steht im Fokus -->
-            <section class="panel chat-panel" id="section-chat" aria-label="Fragen an LANDI Herzogenbuchsee">
+        <section class="hero">
+            <h1>Willkomme i dr LANDI Buchsi 👋</h1>
+            <p>
+                Neuigkeiten, wichtige Infos, Rückrufe, Produktvorstellungen und direkte Fragen an unser Team –
+                alles hier an einem Ort, immer aktuell.
+            </p>
+        </section>
+
+        <!-- CHAT – WICHTIGSTER TEIL -->
+        <section class="panel chat-panel">
+            <header class="panel-header">
+                <h2>Frag uns direkt</h2>
+                <span class="panel-badge badge-chat">Chat</span>
+            </header>
+
+            <p class="chat-intro-text">
+                Unser Chatbot hilft dir sofort weiter.  
+                Für spezielle Fragen kannst du direkt dem LANDI-Team in Buchsi schreiben.
+            </p>
+
+            <div class="chat-mode-toggle">
+                <button class="chat-mode-button active" data-mode="bot">🤖 Chatbot</button>
+                <button class="chat-mode-button" data-mode="team">👩‍🌾 An Team Buchsi</button>
+            </div>
+
+            <div class="chat-wrapper">
+                <div class="chat-window" id="chat-window"></div>
+
+                <form class="chat-form" id="chat-form">
+                    <textarea id="chat-message" class="chat-input"
+                        placeholder="Z. B.: «Händ ihr no 11 kg Gasfläsche?»"
+                        required></textarea>
+
+                    <div class="chat-form-meta">
+                        <div class="contact-fields" id="contact-fields">
+                            <input type="text" id="customer-name" placeholder="Name (optional)">
+                            <input type="tel" id="customer-phone" placeholder="Telefon für Rückruf (empfohlen)">
+                        </div>
+                        <button class="chat-submit-btn" type="submit">Senden</button>
+                    </div>
+
+                    <p class="chat-hint" id="chat-hint">
+                        Modus: <strong>Chatbot</strong>
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- AKTUELLE INFOS -->
+        <section class="sections-grid">
+
+            <article class="panel">
                 <header class="panel-header">
-                    <h2>Frag uns direkt – Chatbot & Team Buchsi</h2>
-                    <span class="panel-badge badge-chat">Direktkontakt</span>
+                    <h2>Heute im Fokus</h2>
+                    <span class="panel-badge badge-green">Produkt erklärt</span>
                 </header>
+                <ul class="item-list" id="spotlight-list"></ul>
+            </article>
 
-                <p class="chat-intro-text">
-                    Stell deine Frage im Chat. Zuerst hilft dir unser kleiner Chatbot. 
-                    Wenn es etwas Spezielles ist, geht deine Nachricht direkt an unser Team in Herzogenbuchsee.
-                </p>
+            <article class="panel">
+                <header class="panel-header">
+                    <h2>Neu im Sortiment</h2>
+                    <span class="panel-badge badge-green">Neu</span>
+                </header>
+                <ul class="item-list" id="new-items-list"></ul>
+            </article>
 
-                <div class="chat-mode-toggle" role="tablist">
-                    <button class="chat-mode-button active" data-mode="bot" role="tab">
-                        🤖 Chatbot (sofort)
-                    </button>
-                    <button class="chat-mode-button" data-mode="team" role="tab">
-                        👩‍🌾 Nachricht ans Team Buchsi
-                    </button>
-                </div>
+            <article class="panel">
+                <header class="panel-header">
+                    <h2>Wichtige Infos & Rückrufe</h2>
+                    <span class="panel-badge badge-red">Wichtig</span>
+                </header>
+                <ul class="item-list" id="alerts-list"></ul>
+            </article>
 
-                <div class="chat-wrapper">
-                    <div class="chat-window" id="chat-window" aria-live="polite">
-                        <!-- Nachrichtenverlauf -->
-                    </div>
+            <article class="panel">
+                <header class="panel-header">
+                    <h2>Nicht verfügbar / Rückstand</h2>
+                    <span class="panel-badge badge-red">Rückstand</span>
+                </header>
+                <ul class="item-list" id="unavailable-items-list"></ul>
+            </article>
 
-                    <form class="chat-form" id="chat-form">
-                        <div class="chat-form-row">
-                            <textarea
-                                id="chat-message"
-                                class="chat-input"
-                                rows="2"
-                                placeholder="Zum Beispiel: «Habt ihr aktuell 11kg-Gasflaschen?» oder «Wann ist die nächste Degustation?»"
-                                required
-                            ></textarea>
-                        </div>
+            <article class="panel">
+                <header class="panel-header">
+                    <h2>Top-Angebote Buchsi</h2>
+                    <span class="panel-badge badge-yellow">Top</span>
+                </header>
+                <ul class="item-list" id="top-offers-list"></ul>
+            </article>
 
-                        <div class="chat-form-row chat-form-meta">
-                            <div class="contact-fields" id="contact-fields">
-                                <input 
-                                    type="text" 
-                                    id="customer-name" 
-                                    placeholder="Name (optional)" 
-                                    autocomplete="name"
-                                >
-                                <input 
-                                    type="tel" 
-                                    id="customer-phone" 
-                                    placeholder="Mobile/Telefon für Rückruf (empfohlen)" 
-                                    autocomplete="tel"
-                                >
-                            </div>
-                            <button type="submit" class="chat-submit-btn">
-                                Senden
-                            </button>
-                        </div>
+            <article class="panel">
+                <header class="panel-header">
+                    <h2>Saison & Events</h2>
+                    <span class="panel-badge badge-blue">Events</span>
+                </header>
+                <ul class="item-list" id="season-events-list"></ul>
+            </article>
 
-                        <p class="chat-hint" id="chat-hint">
-                            Modus: <strong>Chatbot</strong> – du erhältst hier direkt eine automatische Antwort.
-                        </p>
-                    </form>
-                </div>
-            </section>
+            <article class="panel">
+                <header class="panel-header">
+                    <h2>Videos aus der LANDI Buchsi</h2>
+                    <span class="panel-badge badge-purple">Video</span>
+                </header>
+                <ul class="item-list" id="videos-list"></ul>
+            </article>
 
-            <!-- Buchsi-spezifische Infos -->
-            <section class="sections-grid" aria-label="Aktuelle Infos aus der LANDI Buchsi">
-                <!-- Produkt im Fokus -->
-                <article class="panel" id="section-spotlight">
-                    <header class="panel-header">
-                        <h2>Heute im Fokus</h2>
-                        <span class="panel-badge badge-green">Produkt erklärt</span>
-                    </header>
-                    <ul class="item-list" id="spotlight-list">
-                        <!-- Wird von JS befüllt -->
-                    </ul>
-                </article>
+        </section>
 
-                <!-- Neu im Sortiment -->
-                <article class="panel" id="section-new">
-                    <header class="panel-header">
-                        <h2>Neu im Sortiment</h2>
-                        <span class="panel-badge badge-green">Neu in Buchsi</span>
-                    </header>
-                    <ul class="item-list" id="new-items-list">
-                        <!-- Wird von JS befüllt -->
-                    </ul>
-                </article>
+    </main>
 
-                <!-- Wichtige Infos & Rückrufe -->
-                <article class="panel" id="section-alerts">
-                    <header class="panel-header">
-                        <h2>Wichtige Infos & Rückrufe</h2>
-                        <span class="panel-badge badge-red">Wichtig</span>
-                    </header>
-                    <ul class="item-list" id="alerts-list">
-                        <!-- Wird von JS befüllt -->
-                    </ul>
-                </article>
+    <footer class="footer">
+        <div class="footer-inner">
+            <div><strong>LANDI Herzogenbuchsee</strong> – lokal, nah, persönlich.</div>
+            <div class="footer-meta">Öffnungszeiten & Kontakt: wie gewohnt auf der offiziellen LANDI-Seite.</div>
+        </div>
+    </footer>
 
-                <!-- Nicht verfügbar / Rückstand -->
-                <article class="panel" id="section-unavailable">
-                    <header class="panel-header">
-                        <h2>Aktuell nicht verfügbar</h2>
-                        <span class="panel-badge badge-red">Rückstand</span>
-                    </header>
-                    <ul class="item-list" id="unavailable-items-list">
-                        <!-- Wird von JS befüllt -->
-                    </ul>
-                </article>
-
-                <!-- Top-Angebote Buchsi -->
-                <article class="panel" id="section-top-offers">
-                    <header class="panel-header">
-                        <h2>Top-Angebote in Buchsi</h2>
-                        <span class="panel-badge badge-yellow">Top</span>
-                    </header>
-                    <ul class="item-list" id="top-offers-list">
-                        <!-- Wird von JS befüllt -->
-                    </ul>
-                </article>
-
-                <!-- Saison & Events -->
-                <article class="panel" id="section-season-events">
-                    <header class="panel-header">
-                        <h2>Saison & Events</h2>
-                        <span class="panel-badge badge-blue">Was läuft?</span>
-                    </header>
-                    <ul class="item-list" id="season-events-list">
-                        <!-- Wird von JS befüllt -->
-                    </ul>
-                </article>
-
-                <!-- Videos aus Buchsi -->
-                <article class="panel" id="section-videos">
-                    <header class="panel-header">
-                        <h2>Videos aus der LANDI Buchsi</h2>
-                        <span class="panel-badge badge-purple">Video</span>
-                    </header>
-                    <ul class="item-list" id="videos-list">
-                        <!-- Wird von JS befüllt -->
-                    </ul>
-                </article>
-            </section>
-        </main>
-
-        <footer class="footer">
-            <div class="footer-inner">
-                <div>
-                    <strong>LANDI Herzogenbuchsee</strong><br>
-                    Deine LANDI in Buchsi – lokal, nah, persönlich.
-                </div>
-                <div class="footer-meta">
-                    <span>Öffnungszeiten & Adresse: wie gewohnt auf der offiziellen LANDI-Webseite.</span>
-                </div>
-            </div>
-        </footer>
-
-    <script src="app-fixed.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

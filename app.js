@@ -1,193 +1,276 @@
-// Minimal frontend behavior for the chat and list population
-document.addEventListener('DOMContentLoaded', () => {
-  const addSample = (id, items) => {
-    const ul = document.getElementById(id);
-    if (!ul) return;
-    items.forEach(it => {
-      const li = document.createElement('li');
-      li.className = 'item-card';
-      li.innerHTML = `<div class="item-title-row"><span>${it.title}</span><span class="item-meta-right">${it.meta||''}</span></div>
-        <div class="item-meta">${it.chips ? it.chips.map(c=>`<span class="item-chip">${c}</span>`).join('') : ''}</div>
-        <div class="item-note">${it.note||''}</div>`;
-      ul.appendChild(li);
-    });
-  };
+// ===============================
+// DATEN – später ersetzbar durch API/Firebase/Supabase
+// ===============================
 
-  addSample('spotlight-list', [{title: 'Hofbutter Swiss', meta: 'ab CHF 4.90', chips: ['Regional'], note: 'Frisch vom Hof'}]);
-  addSample('new-items-list', [{title: 'Grillkohle 5kg', meta: 'CHF 9.90'}]);
-  addSample('alerts-list', []);
-  addSample('unavailable-items-list', []);
-  addSample('top-offers-list', []);
-  addSample('season-events-list', []);
-  addSample('videos-list', []);
+const data = {
+    spotlight: [
+        {
+            title: "Holzpellets 15kg – heute im Fokus",
+            note: "Wir zeigen dir, wie du mit diesen Pellets effizient und sauber heizt. Unser Team beratet dich gern.",
+            tags: ["Produkt erklärt", "Heizen"],
+            since: "Heute"
+        }
+    ],
 
-  const chatWindow = document.getElementById('chat-window');
-  const form = document.getElementById('chat-form');
-  const textarea = document.getElementById('chat-message');
-  const modeButtons = document.querySelectorAll('.chat-mode-button');
+    newItems: [
+        {
+            title: "Holzkohlegrill 'Buchsi Edition'",
+            note: "Nur bei uns in der LANDI Buchsi – limitierte Serie.",
+            tags: ["Grill", "Garten"],
+            since: "seit 10.12."
+        },
+        {
+            title: "Premium-Hundefutter 20kg",
+            note: "Neu im Sortiment. Besonders beliebt bei aktiven Hunden.",
+            tags: ["Tier", "Futter"],
+            since: "seit 09.12."
+        }
+    ],
 
-  modeButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      modeButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const mode = btn.dataset.mode;
-      const hint = document.getElementById('chat-hint');
-      if (hint) hint.innerHTML = `Modus: <strong>${mode === 'bot' ? 'Chatbot' : 'Team'}</strong>`;
-    });
-  });
+    alerts: [
+        {
+            title: "Warenrückruf: Snack-Mix Hund (1kg)",
+            note: "Bitte nicht mehr verfüttern. Rückgabe in der LANDI Buchsi möglich.",
+            tags: ["Rückruf", "Tier"],
+            since: "11.12."
+        }
+    ],
 
-  function appendMessage(text, cls) {
-    const div = document.createElement('div');
-    div.className = `chat-message ${cls}`;
-    div.textContent = text;
-    chatWindow.appendChild(div);
-    chatWindow.scrollTop = chatWindow.scrollHeight;
-  }
+    unavailable: [
+        {
+            title: "11kg-Gasflaschen",
+            note: "Kurzfristig im Rückstand. Nächste Lieferung erwartet in KW 51.",
+            tags: ["Gas", "Rückstand"],
+            since: "Update: 11.12."
+        }
+    ],
 
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const txt = textarea.value.trim();
-      if (!txt) return;
-      appendMessage(txt, 'user');
-      textarea.value = '';
-      setTimeout(() => appendMessage('Danke für deine Nachricht. Wir melden uns bald!', 'bot'), 700);
-    });
-  }
-});
-.chat-input:focus {
-    outline: 2px solid rgba(0,150,64,0.35);
-    border-color: rgba(0,150,64,0.5);
-}
+    topOffers: [
+        {
+            title: "Bier-Multipack 24 × 50cl",
+            note: "Top-Angebot – exklusiv in Buchsi. Solange Vorrat.",
+            tags: ["Getränke", "Top"],
+            valid: "bis 20.12."
+        }
+    ],
 
-.chat-form-meta {
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-}
+    seasonEvents: [
+        {
+            title: "Saisonstart Grill",
+            note: "Neue Modelle und Ausstellung direkt bei uns im Laden.",
+            tags: ["Grill", "Saison"],
+            period: "ab März"
+        },
+        {
+            title: "Wein-Degustation",
+            note: "Regionale Weine – gemütliches Event in der LANDI Buchsi.",
+            tags: ["Event", "Degustation"],
+            date: "Sa, 14.12., 10–15 Uhr"
+        }
+    ],
 
-.contact-fields {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    flex: 1;
-}
+    videos: [
+        {
+            title: "Video: Akku-Rasenmäher erklärt",
+            note: "Tipps & Tricks direkt aus der LANDI Buchsi.",
+            tags: ["Video", "Garten"],
+            link: "#"
+        }
+    ]
+};
 
-.contact-fields input {
-    flex: 1 1 140px;
-    border-radius: 999px;
-    border: 1px solid var(--border-soft);
-    padding: 0.25rem 0.6rem;
-    font-size: 0.8rem;
-}
+// ===============================
+// HELFER – UI Rendering
+// ===============================
 
-.chat-submit-btn {
-    border-radius: 999px;
-    border: none;
-    background: var(--landi-green);
-    color: #ffffff;
-    padding: 0.45rem 1.1rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.3rem;
-    box-shadow: 0 4px 10px rgba(0,150,64,0.35);
-    white-space: nowrap;
-}
+function createItemCard(item, type) {
+    const li = document.createElement("li");
+    li.className = "item-card";
 
-.chat-submit-btn:hover {
-    filter: brightness(1.05);
-}
+    // Titelzeile
+    const titleRow = document.createElement("div");
+    titleRow.className = "item-title-row";
 
-.chat-hint {
-    margin: 0;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-}
+    const title = document.createElement("span");
+    title.textContent = item.title;
+    titleRow.appendChild(title);
 
-/* Footer */
+    const right = document.createElement("span");
+    right.className = "item-meta-right";
+    right.textContent =
+        item.since ||
+        item.valid ||
+        item.period ||
+        item.date ||
+        "";
 
-.footer {
-    border-top: 1px solid rgba(0,0,0,0.05);
-    padding: 1.2rem 1rem 1.8rem;
-    background: rgba(255,255,255,0.8);
-}
-
-.footer-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
-
-.footer-meta {
-    opacity: 0.9;
-}
-
-/* Responsive */
-
-@media (min-width: 720px) {
-    .sections-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    if (right.textContent.trim() !== "") {
+        titleRow.appendChild(right);
     }
 
-    // Minimal frontend behavior for the chat and list population
-    document.addEventListener('DOMContentLoaded', () => {
-      const addSample = (id, items) => {
-        const ul = document.getElementById(id);
-        if (!ul) return;
-        items.forEach(it => {
-          const li = document.createElement('li');
-          li.className = 'item-card';
-          li.innerHTML = `<div class="item-title-row"><span>${it.title}</span><span class="item-meta-right">${it.meta||''}</span></div>` +
-            `<div class="item-meta">${it.chips ? it.chips.map(c=>`<span class="item-chip">${c}</span>`).join('') : ''}</div>` +
-            `<div class="item-note">${it.note||''}</div>`;
-          ul.appendChild(li);
+    li.appendChild(titleRow);
+
+    // Beschreibung
+    if (item.note) {
+        const note = document.createElement("div");
+        note.className = "item-note";
+        note.textContent = item.note;
+        li.appendChild(note);
+    }
+
+    // Tags
+    const meta = document.createElement("div");
+    meta.className = "item-meta";
+
+    if (item.tags) {
+        item.tags.forEach(tag => {
+            const chip = document.createElement("span");
+            chip.className = "item-chip";
+            chip.textContent = tag;
+            meta.appendChild(chip);
         });
-      };
+    }
 
-      addSample('spotlight-list', [{title: 'Hofbutter Swiss', meta: 'ab CHF 4.90', chips: ['Regional'], note: 'Frisch vom Hof'}]);
-      addSample('new-items-list', [{title: 'Grillkohle 5kg', meta: 'CHF 9.90'}]);
+    // Video-Link
+    if (item.link) {
+        const link = document.createElement("a");
+        link.href = item.link;
+        link.target = "_blank";
+        link.className = "item-chip";
+        link.textContent = "Video ansehen";
+        meta.appendChild(link);
+    }
 
-      const chatWindow = document.getElementById('chat-window');
-      const form = document.getElementById('chat-form');
-      const textarea = document.getElementById('chat-message');
-      const modeButtons = document.querySelectorAll('.chat-mode-button');
+    if (meta.childNodes.length > 0) {
+        li.appendChild(meta);
+    }
 
-      modeButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          modeButtons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const mode = btn.dataset.mode;
-          const hint = document.getElementById('chat-hint');
-          if (hint) hint.innerHTML = `Modus: <strong>${mode === 'bot' ? 'Chatbot' : 'Team'}</strong>`;
-        });
-      });
+    return li;
+}
 
-      function appendMessage(text, cls) {
-        const div = document.createElement('div');
-        div.className = `chat-message ${cls}`;
-        div.textContent = text;
-        if (chatWindow) {
-          chatWindow.appendChild(div);
-          chatWindow.scrollTop = chatWindow.scrollHeight;
+function renderLists() {
+    const mapping = [
+        { id: "spotlight-list", items: data.spotlight },
+        { id: "new-items-list", items: data.newItems },
+        { id: "alerts-list", items: data.alerts },
+        { id: "unavailable-items-list", items: data.unavailable },
+        { id: "top-offers-list", items: data.topOffers },
+        { id: "season-events-list", items: data.seasonEvents },
+        { id: "videos-list", items: data.videos }
+    ];
+
+    mapping.forEach(({ id, items }) => {
+        const list = document.getElementById(id);
+        if (!list) return;
+
+        list.innerHTML = "";
+
+        if (!items || items.length === 0) {
+            const empty = document.createElement("li");
+            empty.className = "item-note";
+            empty.textContent = "Aktuell keine Einträge.";
+            list.appendChild(empty);
+            return;
         }
-      }
 
-      if (form) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const txt = textarea.value.trim();
-          if (!txt) return;
-          appendMessage(txt, 'user');
-          textarea.value = '';
-          setTimeout(() => appendMessage('Danke für deine Nachricht. Wir melden uns bald!', 'bot'), 700);
-        });
-      }
+        items.forEach(item => list.appendChild(createItemCard(item)));
     });
+}
+
+// ===============================
+// CHAT – Modusverwaltung
+// ===============================
+
+let chatMode = "bot"; // "bot" oder "team"
+
+function setChatMode(mode) {
+    chatMode = mode;
+
+    document.querySelectorAll(".chat-mode-button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+    });
+
+    const hint = document.getElementById("chat-hint");
+    const contactFields = document.getElementById("contact-fields");
+
+    if (mode === "bot") {
+        hint.innerHTML = "Modus: <strong>Chatbot</strong> – schnelle automatische Antwort.";
+        contactFields.style.display = "none";
+    } else {
+        hint.innerHTML = "Modus: <strong>Team Buchsi</strong> – wir antworten innerhalb eines Arbeitstages.";
+        contactFields.style.display = "flex";
+    }
+}
+
+function appendChatMessage(text, sender = "bot") {
+    const win = document.getElementById("chat-window");
+
+    const msg = document.createElement("div");
+    msg.className = `chat-message ${sender}`;
+    msg.textContent = text;
+
+    win.appendChild(msg);
+    win.scrollTop = win.scrollHeight;
+}
+
+// ===============================
+// CHAT – Initialisierung
+// ===============================
+
+function initChat() {
+    appendChatMessage("Hoi! Du bisch i dr LANDI Buchsi 👋 Frag mi öppis – i probier dir z’helfe.", "bot");
+
+    // Modus Buttons
+    document.querySelectorAll(".chat-mode-button").forEach(btn => {
+        btn.addEventListener("click", () => setChatMode(btn.dataset.mode));
+    });
+
+    setChatMode("bot");
+
+    // Form
+    const form = document.getElementById("chat-form");
+
+    form.addEventListener("submit", e => {
+        e.preventDefault();
+
+        const msgEl = document.getElementById("chat-message");
+        const text = msgEl.value.trim();
+        if (!text) return;
+
+        appendChatMessage(text, "user");
+        msgEl.value = "";
+
+        if (chatMode === "bot") {
+            setTimeout(() => {
+                appendChatMessage(
+                    "Ich ha di verstande 👍 In dr fertige Version chan ich dir Verfüegbarkeite, Öffnigszeite oder Infos direkt us em Lade azeige. Für öppis Genaus bruched n Team, gäge mir e Nachricht im zweite Modus.",
+                    "bot"
+                );
+            }, 350);
+        } 
+        else {
+            const payload = {
+                message: text,
+                name: document.getElementById("customer-name").value.trim(),
+                phone: document.getElementById("customer-phone").value.trim(),
+                createdAt: new Date().toISOString()
+            };
+
+            console.log("Nachricht ans Team – später an Backend senden:", payload);
+
+            appendChatMessage(
+                "Merci! Dini Nachricht isch bi üs i dr LANDI Buchsi aacho. Mir meldet üs normalerwiis innerhalb vom nächste Arbeitstag.",
+                "bot"
+            );
+        }
+    });
+}
+
+// ===============================
+// INIT
+// ===============================
+
+document.addEventListener("DOMContentLoaded", () => {
+    renderLists();
+    initChat();
+});
