@@ -1,0 +1,17 @@
+SAMUEL-VIDEO – so geht's
+========================
+
+Ordner auf dem PC:  C:\Samuel-Video
+  rohmaterial\   deine Videos und Fotos (werden nie verändert)
+  musik\         eine Musikdatei (mp3), optional
+  untertitel\    Untertitel, optional (Name wie der Clip, z. B. IMG_1234.srt)
+  fertig\        hier landet das fertige Video (jedes Mal eine neue Datei)
+
+1. "Material pruefen.bat" doppelklicken (nur beim ersten Mal / bei neuem Material).
+2. reihenfolge.txt und titel.txt mit dem Editor öffnen, anpassen, speichern.
+3. "Video bauen.bat" doppelklicken. Dauert 2-3 Minuten.
+4. Video in "fertig" anschauen. Bei WhatsApp als "Dokument" senden,
+   dann wird es nicht verkleinert.
+
+Einstellungen (Musik lauter/leiser, Übergänge, Rand) stehen in einstellungen.txt.
+Der Ordner _arbeit enthält nur Zwischendateien und darf gelöscht werden.

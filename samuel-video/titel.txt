@@ -1,0 +1,9 @@
+# Titeleinblendungen:   von | bis | Text
+# von/bis = Sekunden im FERTIGEN Video (der Zeitplan steht beim Bauen im Fenster).
+# "ende" als bis = bis zum Schluss.   "//" = neue Zeile.
+# Optional am Schluss "| mitte" = in der Bildmitte statt oben.
+# Titel dürfen sich zeitlich nicht überschneiden.
+
+0.3 | 4 | Für Samuel // HUG Formkunst | mitte
+5 | 9 | Vom wilden Busch zur Form
+52 | ende | Alles Gute zum Start // am 5. Oktober 2026! | mitte
