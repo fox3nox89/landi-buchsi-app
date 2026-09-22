@@ -1,0 +1,12 @@
+# Reihenfolge der Clips: eine Datei pro Zeile, von oben nach unten.
+# Zeilen mit # am Anfang werden ignoriert. Dateinamen genau wie im Ordner "rohmaterial".
+#
+#   botschaft.mov              -> ganzer Clip
+#   botschaft.mov | 1.5-44     -> nur von Sekunde 1.5 bis 44
+#   flow1.mp4 | stumm          -> Clip ohne eigenen Ton
+#   flow1.mp4 | leise          -> eigener Ton leiser als die Stimme
+#   foto1.jpg | 4              -> Foto 4 Sekunden lang zeigen
+#   flow1.mp4 | zuschneiden    -> Querformat füllt das ganze Bild (Ränder werden abgeschnitten)
+#
+# Ist diese Datei leer, macht "Video bauen.bat" beim ersten Start einen Vorschlag.
+

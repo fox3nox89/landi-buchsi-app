@@ -1,0 +1,8 @@
+# Einstellungen. Nur die Werte nach dem = ändern, speichern, Video neu bauen.
+
+Uebergang = 0.5          # Sekunden weiche Überblendung zwischen den Clips
+Musik = ja               # ja / nein / oder ein Dateiname aus dem Ordner musik
+Musik_Lautstaerke = -20  # wie viel leiser als die Stimme (-15 = lauter, -25 = leiser)
+Rand = unscharf          # Querformat-Clips: unscharf / schwarz / zuschneiden
+Maximale_Laenge = 60     # Sekunden
+Titel_Groesse = 78       # Schriftgrösse der Titel
